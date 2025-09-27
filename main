@@ -1,0 +1,74 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+struct Expense {
+    string category;
+    double amount;
+    string date;
+};
+
+void addExpense() {
+    Expense e;
+    cout << "\nEnter category: ";
+    cin >> e.category;
+    cout << "Enter amount: ";
+    cin >> e.amount;
+    cout << "Enter date (YYYY-MM-DD): ";
+    cin >> e.date;
+
+    ofstream file("expenses.txt", ios::app);
+    file << e.category << " " << e.amount << " " << e.date << endl;
+    file.close();
+
+    cout << "\nExpense added successfully.\n";
+}
+
+void viewExpenses() {
+    ifstream file("expenses.txt");
+    Expense e;
+    double total = 0;
+    cout << "\nYour Expenses:\n";
+    cout << "---------------------------------------------\n";
+    cout << left << setw(15) << "Category" << setw(15) << "Amount" << "Date" << endl;
+    cout << "---------------------------------------------\n";
+
+    while (file >> e.category >> e.amount >> e.date) {
+        cout << left << setw(15) << e.category << setw(15) << e.amount << e.date << endl;
+        total += e.amount;
+    }
+    cout << "---------------------------------------------\n";
+    cout << "Total Spent: " << total << " DA\n";
+    file.close();
+}
+
+void clearExpenses() {
+    ofstream file("expenses.txt", ios::trunc);
+    file.close();
+    cout << "\nAll expenses cleared.\n";
+}
+
+int main() {
+    int choice;
+    do {
+        cout << "\n========== EXPENSE TRACKER ==========\n";
+        cout << "1. Add Expense\n";
+        cout << "2. View All Expenses\n";
+        cout << "3. Clear All Expenses\n";
+        cout << "4. Exit\n";
+        cout << "Choose an option: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: addExpense(); break;
+            case 2: viewExpenses(); break;
+            case 3: clearExpenses(); break;
+            case 4: cout << "\nExiting program. Goodbye!\n"; break;
+            default: cout << "\nInvalid choice. Please try again.\n";
+        }
+    } while (choice != 4);
+
+    return 0;
+}
